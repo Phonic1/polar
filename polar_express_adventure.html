@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Polar Express Adventure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: slideDown 1s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        .name-input-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            color: #333;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .name-input-section h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .name-input {
+            padding: 15px;
+            font-size: 1.3em;
+            border: 3px solid #3b82f6;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            font-family: 'Comic Sans MS', cursive;
+            text-align: center;
+        }
+
+        .snowflake {
+            display: inline-block;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .activity-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            color: #333;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .activity-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            color: #1e3c72;
+            border-bottom: 3px solid #fbbf24;
+            padding-bottom: 10px;
+        }
+
+        .activity-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .icon {
+            font-size: 1.8em;
+            margin-right: 10px;
+        }
+
+        .activity-content {
+            line-height: 1.8;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #1e3c72;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.6);
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 10px 20px;
+            font-size: 1em;
+            margin-left: 10px;
+        }
+
+        .print-btn:hover {
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+        }
+
+        .interactive-area {
+            background: #f0f9ff;
+            border: 3px dashed #3b82f6;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 15px;
+            min-height: 100px;
+        }
+
+        .ticket {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border: 4px solid #92400e;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            color: #1e3c72;
+            font-size: 1.3em;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            margin: 20px 0;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3); }
+            50% { box-shadow: 0 8px 30px rgba(251, 191, 36, 0.6); }
+        }
+
+        .train-carriage {
+            background: #dc2626;
+            border: 3px solid #991b1b;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            display: inline-block;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .adjective-input {
+            padding: 10px;
+            font-size: 1.1em;
+            border: 2px solid #3b82f6;
+            border-radius: 10px;
+            width: 200px;
+            font-family: 'Comic Sans MS', cursive;
+        }
+
+        .sequence-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .story-card {
+            background: white;
+            border: 3px solid #3b82f6;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: move;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .story-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .story-card.dragging {
+            opacity: 0.5;
+        }
+
+        .bell {
+            font-size: 3em;
+            text-align: center;
+            animation: ring 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30% { transform: rotate(15deg); }
+            20%, 40% { transform: rotate(-15deg); }
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #3b82f6;
+            border-radius: 10px;
+            font-family: 'Comic Sans MS', cursive;
+            resize: vertical;
+        }
+
+        .experiment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .experiment-box {
+            background: white;
+            border: 3px solid #8b5cf6;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .reading-sentence {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            border-radius: 10px;
+            padding: 20px;
+            font-size: 1.3em;
+            text-align: center;
+            color: #92400e;
+            margin: 15px 0;
+        }
+
+        .success {
+            background: #86efac;
+            color: #166534;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        #trainDisplay {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 20px;
+                color: #000;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .header, .name-input-section, .activity-card {
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+
+            .btn, .print-btn {
+                display: none;
+            }
+
+            .activity-card {
+                border: 2px solid #333;
+                margin-bottom: 30px;
+            }
+
+            .ticket {
+                animation: none;
+            }
+
+            .bell {
+                animation: none;
+            }
+
+            .snowflake {
+                animation: none;
+            }
+        }
+
+        .worksheet-header {
+            display: none;
+        }
+
+        @media print {
+            .worksheet-header {
+                display: block;
+                text-align: center;
+                margin-bottom: 20px;
+                border-bottom: 3px solid #1e3c72;
+                padding-bottom: 15px;
+            }
+
+            .worksheet-header h2 {
+                color: #1e3c72;
+                font-size: 1.8em;
+            }
+
+            .worksheet-header .student-name {
+                color: #f59e0b;
+                font-size: 1.5em;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="snowflake">❄️</span> THE POLAR EXPRESS <span class="snowflake">❄️</span></h1>
+            <h2>🎟️ Golden Ticket Adventure 🚂</h2>
+        </div>
+
+        <!-- Name Input Section -->
+        <div class="name-input-section">
+            <h3>✏️ What's Your Name?</h3>
+            <input type="text" class="name-input" id="studentName" placeholder="Type your name here..." onchange="updateAllNames()">
+        </div>
+
+        <!-- Activity 1: Golden Ticket -->
+        <div class="activity-card" id="activity1">
+            <div class="worksheet-header">
+                <h2>🎟️ Activity 1: Golden Ticket Entry Challenge</h2>
+                <div class="student-name">Name: <span id="name1"></span></div>
+            </div>
+            <div class="activity-header">
+                <div class="activity-title">
+                    <span class="icon">🎟️</span>
+                    <span>1. Golden Ticket Entry Challenge</span>
+                </div>
+                <button class="btn print-btn" onclick="printActivity('activity1')">🖨️ Print</button>
+            </div>
+            <div class="activity-content">
+                <p><strong>Welcome aboard!</strong> Read the sentence on your golden ticket to enter the train.</p>
+                <div class="ticket" id="ticket">
+                    <h3>🌟 GOLDEN TICKET 🌟</h3>
+                    <div class="reading-sentence" id="ticketSentence">
+                        "I believe in Christmas magic."
+                    </div>
+                    <button class="btn" onclick="readTicket()">✅ I've Read It!</button>
+                </div>
+                <div id="ticketSuccess"></div>
+            </div>
+        </div>
+
+        <!-- Activity 2: Build the Train -->
+        <div class="activity-card" id="activity2">
+            <div class="worksheet-header">
+                <h2>🚂 Activity 2: Build the Train</h2>
+                <div class="student-name">Name: <span id="name2"></span></div>
+            </div>
+            <div class="activity-header">
+                <div class="activity-title">
+                    <span class="icon">🚂</span>
+                    <span>2. Build the Train</span>
+                </div>
+                <button class="btn print-btn" onclick="printActivity('activity2')">🖨️ Print</button>
+            </div>
+            <div class="activity-content">
+                <p><strong>Add your carriage!</strong> Write a describing word (adjective) about the Polar Express.</p>
+                <div class="interactive-area">
+                    <input type="text" class="adjective-input" id="adjectiveInput" placeholder="e.g., magical, shiny, icy">
+                    <button class="btn" onclick="addCarriage()">🚃 Add Carriage</button>
+                    <div id="trainDisplay"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity 3: Sequence the Story -->
+        <div class="activity-card" id="activity3">
+            <div class="worksheet-header">
+                <h2>📖 Activity 3: Sequence the Story</h2>
+                <div class="student-name">Name: <span id="name3"></span></div>
+            </div>
+            <div class="activity-header">
+                <div class="activity-title">
+                    <span class="icon">📖</span>
+                    <span>3. Sequence the Story</span>
+                </div>
+                <button class="btn print-btn" onclick="printActivity('activity3')">🖨️ Print</button>
+            </div>
+            <div class="activity-content">
+                <p><strong>Put the story in order!</strong> Drag the cards to arrange them from 1 to 8.</p>
+                <div class="sequence-cards" id="storyCards"></div>
+                <button class="btn" onclick="checkSequence()">✓ Check My Order</button>
+                <div id="sequenceResult"></div>
+            </div>
+        </div>
+
+        <!-- Activity 4: Silver Bell Writing -->
+        <div class="activity-card" id="activity4">
+            <div class="worksheet-header">
+                <h2>🔔 Activity 4: The Silver Bell Writing</h2>
+                <div class="student-name">Name: <span id="name4"></span></div>
+            </div>
+            <div class="activity-header">
+                <div class="activity-title">
+                    <span class="icon">🔔</span>
+                    <span>4. The Silver Bell Writing</span>
+                </div>
+                <button class="btn print-btn" onclick="printActivity('activity4')">🖨️ Print</button>
+            </div>
+            <div class="activity-content">
+                <p><strong>Ring the bell and imagine...</strong> What would you hear?</p>
+                <div class="bell" onclick="ringBell()">🔔</div>
+                <audio id="bellSound" src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFgH93cWxnYl5aV1RRTkxKSEdGRERDQ0NDQ0RFR0lLTVBTVltfY2drcHN2eXx/gYOFh4iJiouLi4qJiIaEgoB+fHp4dnR0c3Nyc3N0dXZ4enx+gIKEhomKi4yNjo2NjYyKiYiFg4F/fXt5d3V0cnFwb29ub3BxcnR1d3l7fYCCBYiKjI6PkJCPj46MioiFg4F/fHp4dnRzcXBvbm5ucHFzdXd5fH+CBA=="></audio>
+                <textarea id="bellWriting" rows="4" placeholder="I would hear..."></textarea>
+                <button class="btn" onclick="saveBellWriting()">💾 Save My Writing</button>
+                <div id="bellSuccess"></div>
+            </div>
+        </div>
+
+        <!-- Activity 5: Hot Chocolate Experiment -->
+        <div class="activity-card" id="activity5">
+            <div class="worksheet-header">
+                <h2>🍫 Activity 5: Hot Chocolate STEM Experiment</h2>
+                <div class="student-name">Name: <span id="name5"></span></div>
+            </div>
+            <div class="activity-header">
+                <div class="activity-title">
+                    <span class="icon">🍫</span>
+                    <span>5. Hot Chocolate STEM Experiment</span>
+                </div>
+                <button class="btn print-btn" onclick="printActivity('activity5')">🖨️ Print</button>
+            </div>
+            <div class="activity-content">
+                <p><strong>Science Time!</strong> Which liquid melts cocoa the best?</p>
+                <div class="experiment-grid">
+                    <div class="experiment-box">
+                        <h3>❄️ Cold Water</h3>
+                        <p>+ Cocoa</p>
+                        <select id="exp1" class="adjective-input">
+                            <option value="">Predict...</option>
+                            <option value="bad">Won't melt well</option>
+                            <option value="ok">Will melt okay</option>
+                            <option value="good">Will melt great</option>
+                        </select>
+                    </div>
+                    <div class="experiment-box">
+                        <h3>💧 Warm Water</h3>
+                        <p>+ Cocoa</p>
+                        <select id="exp2" class="adjective-input">
+                            <option value="">Predict...</option>
+                            <option value="bad">Won't melt well</option>
+                            <option value="ok">Will melt okay</option>
+                            <option value="good">Will melt great</option>
+                        </select>
+                    </div>
+                    <div class="experiment-box">
+                        <h3>🥛 Warm Milk</h3>
+                        <p>+ Cocoa</p>
+                        <select id="exp3" class="adjective-input">
+                            <option value="">Predict...</option>
+                            <option value="bad">Won't melt well</option>
+                            <option value="ok">Will melt okay</option>
+                            <option value="good">Will melt great</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn" onclick="showResults()">🔬 Show Results!</button>
+                <div id="experimentResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sentences = [
+            "I believe in Christmas magic.",
+            "The train goes to the North Pole.",
+            "The bell only rings for those who believe."
+        ];
+        
+        document.getElementById('ticketSentence').textContent = sentences[Math.floor(Math.random() * sentences.length)];
+
+        function updateAllNames() {
+            const name = document.getElementById('studentName').value || '________________';
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById('name' + i).textContent = name;
+            }
+        }
+
+        function printActivity(activityId) {
+            const name = document.getElementById('studentName').value;
+            if (!name.trim()) {
+                alert('Please enter your name first! ✏️');
+                document.getElementById('studentName').focus();
+                return;
+            }
+
+            const activity = document.getElementById(activityId);
+            const originalContents = document.body.innerHTML;
+            const activityContents = activity.outerHTML;
+
+            document.body.innerHTML = `
+                <div class="container">
+                    <div class="header">
+                        <h1>❄️ THE POLAR EXPRESS ❄️</h1>
+                        <h2>🎟️ Golden Ticket Adventure 🚂</h2>
+                    </div>
+                    ${activityContents}
+                </div>
+            `;
+
+            window.print();
+            document.body.innerHTML = originalContents;
+            location.reload();
+        }
+
+        function readTicket() {
+            document.getElementById('ticketSuccess').innerHTML = '<div class="success">🎉 Welcome aboard the Polar Express! 🚂</div>';
+        }
+
+        function addCarriage() {
+            const input = document.getElementById('adjectiveInput');
+            const word = input.value.trim();
+            if (word) {
+                const carriage = document.createElement('div');
+                carriage.className = 'train-carriage';
+                carriage.textContent = word;
+                document.getElementById('trainDisplay').appendChild(carriage);
+                input.value = '';
+            }
+        }
+
+        const storyEvents = [
+            { id: 1, text: '🛏️ Boy in bed hearing train' },
+            { id: 2, text: '🚂 Climbing aboard' },
+            { id: 3, text: '☕ Hot chocolate' },
+            { id: 4, text: '❄️ Snowy landscape' },
+            { id: 5, text: '🎅 Reaching North Pole' },
+            { id: 6, text: '🛷 Santa\'s sleigh' },
+            { id: 7, text: '🔔 The silver bell' },
+            { id: 8, text: '🏠 Returning home' }
+        ];
+
+        let shuffled = [...storyEvents].sort(() => Math.random() - 0.5);
+        let draggedElement = null;
+
+        function renderStoryCards() {
+            const container = document.getElementById('storyCards');
+            container.innerHTML = '';
+            shuffled.forEach((event, index) => {
+                const card = document.createElement('div');
+                card.className = 'story-card';
+                card.draggable = true;
+                card.textContent = event.text;
+                card.dataset.id = event.id;
+                card.dataset.index = index;
+                
+                card.addEventListener('dragstart', (e) => {
+                    draggedElement = card;
+                    card.classList.add('dragging');
+                });
+                
+                card.addEventListener('dragend', () => {
+                    card.classList.remove('dragging');
+                });
+                
+                card.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                });
+                
+                card.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    if (draggedElement !== card) {
+                        const draggedIndex = parseInt(draggedElement.dataset.index);
+                        const targetIndex = parseInt(card.dataset.index);
+                        
+                        [shuffled[draggedIndex], shuffled[targetIndex]] = [shuffled[targetIndex], shuffled[draggedIndex]];
+                        renderStoryCards();
+                    }
+                });
+                
+                container.appendChild(card);
+            });
+        }
+
+        renderStoryCards();
+
+        function checkSequence() {
+            const correct = shuffled.every((event, index) => event.id === index + 1);
+            const result = document.getElementById('sequenceResult');
+            if (correct) {
+                result.innerHTML = '<div class="success">🌟 Perfect! You got the story in the right order! 🌟</div>';
+            } else {
+                result.innerHTML = '<div style="background: #fecaca; color: #991b1b; padding: 15px; border-radius: 10px; text-align: center; font-weight: bold; margin-top: 15px;">Keep trying! Drag the cards to rearrange them. 🔄</div>';
+            }
+        }
+
+        function ringBell() {
+            const bell = document.getElementById('bellSound');
+            bell.play().catch(() => {
+                // Silently fail if audio can't play
+            });
+        }
+
+        function saveBellWriting() {
+            const writing = document.getElementById('bellWriting').value;
+            if (writing.trim()) {
+                document.getElementById('bellSuccess').innerHTML = '<div class="success">✨ Wonderful writing! The bell has heard you! ✨</div>';
+            }
+        }
+
+        function showResults() {
+            const result = document.getElementById('experimentResult');
+            result.innerHTML = `
+                <div class="success" style="text-align: left; line-height: 1.8;">
+                    <h3>🔬 Science Results:</h3>
+                    <p><strong>❄️ Cold Water:</strong> Doesn't melt cocoa well - cocoa stays lumpy!</p>
+                    <p><strong>💧 Warm Water:</strong> Melts cocoa better - it dissolves!</p>
+                    <p><strong>🥛 Warm Milk:</strong> Melts cocoa the BEST - it's smooth and yummy!</p>
+                    <p><strong>Why?</strong> Heat helps solids dissolve into liquids. Warm liquids work better than cold ones!</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
